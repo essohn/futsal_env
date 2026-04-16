@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futsal RL Arena</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>FUTSAL RL ARENA</h1>
+            <div id="scoreboard">
+                <span class="team-a">TEAM A</span>
+                <span id="score">0 - 0</span>
+                <span class="team-b">TEAM B</span>
+            </div>
+            <div id="timer">00:00</div>
+        </header>
+
+        <div id="game-container">
+            <canvas id="game-canvas"></canvas>
+        </div>
+
+        <div id="controls">
+            <div class="control-group">
+                <label>Mode:</label>
+                <button id="btn-watch" class="active">Watch AI</button>
+                <button id="btn-play">Play</button>
+            </div>
+            <div class="control-group">
+                <label>Speed:</label>
+                <button class="speed-btn" data-speed="0.5">0.5x</button>
+                <button class="speed-btn active" data-speed="1">1x</button>
+                <button class="speed-btn" data-speed="2">2x</button>
+                <button class="speed-btn" data-speed="4">4x</button>
+            </div>
+            <div class="control-group">
+                <button id="btn-start">Start Match</button>
+                <button id="btn-reset">Reset</button>
+            </div>
+            <div id="play-help" class="hidden">
+                <p>WASD/Arrows: Move | Space: Kick | Shift: Sprint</p>
+            </div>
+        </div>
+
+        <div id="event-banner" class="hidden"></div>
+    </div>
+
+    <script src="/static/js/websocket.js"></script>
+    <script src="/static/js/interpolation.js"></script>
+    <script src="/static/js/renderer.js"></script>
+    <script src="/static/js/input.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

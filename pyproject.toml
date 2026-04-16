@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "futsal-env"
+version = "0.1.0"
+description = "5v5 Futsal Reinforcement Learning Environment"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = [
+    "numpy>=1.24",
+    "gymnasium>=0.29",
+    "pettingzoo>=1.24",
+    "supersuit>=3.9",
+]
+
+[project.optional-dependencies]
+train = ["stable-baselines3>=2.1", "torch>=2.0"]
+web = ["fastapi>=0.100", "uvicorn[standard]>=0.23", "websockets>=11.0"]
+dev = ["pytest>=7.0", "stable-baselines3>=2.1", "torch>=2.0", "fastapi>=0.100", "uvicorn[standard]>=0.23", "websockets>=11.0"]
+
+[tool.setuptools.packages.find]
+include = ["futsal_env*"]

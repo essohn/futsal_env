@@ -1,0 +1,146 @@
+/* Retro pixel art styling */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a1a;
+    color: #e0e0e0;
+    font-family: 'Press Start 2P', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+header {
+    text-align: center;
+}
+
+header h1 {
+    font-size: 20px;
+    color: #00ff88;
+    text-shadow: 0 0 10px #00ff8855;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+#scoreboard {
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.team-a { color: #ff4444; }
+.team-b { color: #4488ff; }
+
+#score {
+    font-size: 24px;
+    color: #ffffff;
+    min-width: 100px;
+    text-align: center;
+}
+
+#timer {
+    font-size: 12px;
+    color: #aaaaaa;
+    margin-top: 4px;
+}
+
+#game-container {
+    border: 3px solid #333;
+    border-radius: 4px;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+#game-canvas {
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+#controls {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.control-group label {
+    font-size: 8px;
+    color: #888;
+}
+
+button {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    padding: 6px 12px;
+    background: #1a1a2e;
+    color: #aaa;
+    border: 2px solid #333;
+    cursor: pointer;
+    transition: all 0.1s;
+}
+
+button:hover {
+    background: #2a2a4e;
+    color: #fff;
+    border-color: #00ff88;
+}
+
+button.active {
+    background: #00ff8822;
+    color: #00ff88;
+    border-color: #00ff88;
+}
+
+#play-help {
+    font-size: 8px;
+    color: #666;
+    text-align: center;
+}
+
+#play-help.hidden { display: none; }
+
+#event-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 32px;
+    color: #fff;
+    text-shadow: 0 0 20px #00ff88, 0 0 40px #00ff88;
+    z-index: 100;
+    pointer-events: none;
+    animation: banner-fade 2s ease-out forwards;
+}
+
+#event-banner.hidden { display: none; }
+
+@keyframes banner-fade {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+    70% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}

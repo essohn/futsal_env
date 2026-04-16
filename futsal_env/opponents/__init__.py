@@ -1,0 +1,4 @@
+from futsal_env.opponents.base_opponent import BaseOpponent
+from futsal_env.opponents.random_opponent import RandomOpponent
+from futsal_env.opponents.rule_based_opponent import RuleBasedOpponent
+from futsal_env.opponents.model_opponent import ModelOpponent
