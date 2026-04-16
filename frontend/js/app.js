@@ -74,7 +74,12 @@
         running = true;
         btnStart.textContent = 'Running...';
 
+        const modelA = document.getElementById('model-a');
+        const modelB = document.getElementById('model-b');
+
         const params = { speed: speed.toString() };
+        if (modelA && modelA.value) params.model_a = modelA.value;
+        if (modelB && modelB.value) params.model_b = modelB.value;
 
         socket.onState = (state) => {
             interpolator.pushState(state);

@@ -8,8 +8,12 @@ build/
 .venv/
 venv/
 env/
-models/
+# Training outputs (never commit these)
+runs/
+submissions/
+# Zip files — except demo_models which we bundle
 *.zip
+!demo_models/*.zip
 .pytest_cache/
 .mypy_cache/
 node_modules/

@@ -66,20 +66,21 @@ class RuleBasedOpponent(BaseOpponent):
         return Action.IDLE
 
     def _chaser_action(self, obs: np.ndarray, ball_rel: np.ndarray, ball_dist: float) -> int:
-        """Chase ball, kick if close enough."""
-        # Check ball ownership (indices 8,9)
-        ball_owned_team = obs[8]
-        ball_owned_opp = obs[9]
+        """Chase ball, kick if close enough.
 
-        # If we have the ball and are close, shoot
-        if ball_dist < 0.15:  # Normalized distance, close to ball
+        ball_dist is in normalized units. kick_range = 1.0m = 0.05 normalized.
+        """
+        # Only kick if truly within kick range (with small margin)
+        if ball_dist < 0.045:
             own_pos = obs[2:4]
-            if own_pos[0] > 0.2:  # In attacking half
+            if own_pos[0] > 0.3:  # In attacking half → shoot
                 return Action.SHOOT
-            else:
+            elif own_pos[0] > -0.2:  # Mid → long pass forward
+                return Action.LONG_PASS
+            else:  # In own half → short pass
                 return Action.SHORT_PASS
 
-        # Move toward ball
+        # Otherwise move toward ball
         return self._direction_toward(ball_rel)
 
     def _support_action(self, obs: np.ndarray, ball_rel: np.ndarray) -> int:

@@ -116,6 +116,22 @@ button.active {
     border-color: #00ff88;
 }
 
+select {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    padding: 5px 8px;
+    background: #1a1a2e;
+    color: #aaa;
+    border: 2px solid #333;
+    cursor: pointer;
+}
+
+select:hover, select:focus {
+    color: #fff;
+    border-color: #00ff88;
+    outline: none;
+}
+
 #play-help {
     font-size: 8px;
     color: #666;

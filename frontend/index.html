@@ -28,6 +28,20 @@
                 <button id="btn-watch" class="active">Watch AI</button>
                 <button id="btn-play">Play</button>
             </div>
+            <div class="control-group" id="matchup-group">
+                <label>Team A:</label>
+                <select id="model-a">
+                    <option value="demo_models/demo_agent.zip" selected>Demo AI</option>
+                    <option value="rule_based">Rule-based</option>
+                    <option value="random">Random</option>
+                </select>
+                <label>Team B:</label>
+                <select id="model-b">
+                    <option value="rule_based" selected>Rule-based</option>
+                    <option value="demo_models/demo_agent.zip">Demo AI</option>
+                    <option value="random">Random</option>
+                </select>
+            </div>
             <div class="control-group">
                 <label>Speed:</label>
                 <button class="speed-btn" data-speed="0.5">0.5x</button>

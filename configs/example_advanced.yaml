@@ -1,0 +1,46 @@
+experiment_name: example_advanced
+seed: 42
+description: |
+  Advanced example with larger network, longer training, and self-play.
+  To use self-play, replace the last stage opponent with a path to a prior model.
+
+algorithm:
+  name: PPO
+  learning_rate: 0.00025
+  gamma: 0.995
+  n_steps: 2048
+  batch_size: 256
+  n_epochs: 10
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.005
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+
+network:
+  policy: MlpPolicy
+  hidden_sizes: [256, 256]
+  activation: ReLU
+  shared_backbone: false
+
+env:
+  num_envs: 8
+  num_cpus: 2
+  team: 0
+  max_steps: 3000
+
+curriculum:
+  - name: warmup
+    opponent: random
+    timesteps: 300000
+  - name: tactics
+    opponent: rule_based
+    timesteps: 1000000
+  # For self-play, uncomment and update path:
+  # - name: selfplay
+  #   opponent: runs/example_advanced/stage_2_tactics.zip
+  #   timesteps: 2000000
+
+eval_opponent: rule_based
+eval_episodes: 20
+save_freq: 100000

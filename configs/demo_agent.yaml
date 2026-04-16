@@ -1,0 +1,42 @@
+experiment_name: demo_agent
+seed: 42
+description: |
+  Pre-trained demo agent that ships with the project.
+  Trained against random then rule-based for a short but meaningful curriculum.
+
+algorithm:
+  name: PPO
+  learning_rate: 0.0003
+  gamma: 0.99
+  n_steps: 1024
+  batch_size: 128
+  n_epochs: 8
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+
+network:
+  policy: MlpPolicy
+  hidden_sizes: [128, 128]
+  activation: Tanh
+  shared_backbone: true
+
+env:
+  num_envs: 8
+  num_cpus: 1
+  team: 0
+  max_steps: 1500
+
+curriculum:
+  - name: warmup_random
+    opponent: random
+    timesteps: 150000
+  - name: vs_rule_based
+    opponent: rule_based
+    timesteps: 350000
+
+eval_opponent: rule_based
+eval_episodes: 10
+save_freq: 50000

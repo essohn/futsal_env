@@ -131,13 +131,32 @@ class MatchRunner:
 
         yield self._make_state_msg(env, event="full_time")
 
+    _DEMO_MODEL_CANDIDATES = [
+        Path("demo_models/demo_agent.zip"),
+        Path(__file__).parent.parent.parent / "demo_models" / "demo_agent.zip",
+    ]
+
     def _load_policy(self, model_path: str | None) -> BaseOpponent:
-        """Load a policy from path or return rule-based default."""
-        if model_path is None:
+        """Load a policy from path or return a sensible default.
+
+        Priority:
+          1. Explicit model_path (if file exists)
+          2. Bundled demo agent (demo_models/demo_agent.zip)
+          3. RuleBasedOpponent
+        """
+        if model_path == "rule_based":
             return RuleBasedOpponent()
-        path = Path(model_path)
-        if path.exists():
-            return ModelOpponent(path)
+        if model_path == "random":
+            from futsal_env.opponents import RandomOpponent
+            return RandomOpponent()
+        if model_path:
+            path = Path(model_path)
+            if path.exists():
+                return ModelOpponent(path)
+        # Fall back to demo agent if available
+        for candidate in self._DEMO_MODEL_CANDIDATES:
+            if candidate.exists():
+                return ModelOpponent(candidate)
         return RuleBasedOpponent()
 
     def _make_state_msg(self, env: FutsalEnv, event: str | None = None) -> dict:
