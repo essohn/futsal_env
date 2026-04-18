@@ -19,9 +19,79 @@
     const btnPlay = document.getElementById('btn-play');
     const btnStart = document.getElementById('btn-start');
     const btnReset = document.getElementById('btn-reset');
+    const btnRefreshModels = document.getElementById('btn-refresh-models');
     const playHelp = document.getElementById('play-help');
     const eventBanner = document.getElementById('event-banner');
     const speedBtns = document.querySelectorAll('.speed-btn');
+    const modelASelect = document.getElementById('model-a');
+    const modelBSelect = document.getElementById('model-b');
+
+    // --- Model list population ---
+    async function loadModels() {
+        const prevA = modelASelect.value;
+        const prevB = modelBSelect.value;
+        try {
+            const res = await fetch('/api/models');
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const { builtins = [], models = [] } = await res.json();
+            populateSelect(modelASelect, builtins, models, prevA || pickDefault(models, 'demo'));
+            populateSelect(modelBSelect, builtins, models, prevB || 'rule_based');
+        } catch (err) {
+            console.error('Failed to load models:', err);
+            const builtins = [
+                { id: 'rule_based', label: 'Rule-based', category: 'builtin' },
+                { id: 'random', label: 'Random', category: 'builtin' },
+            ];
+            populateSelect(modelASelect, builtins, [], prevA || 'rule_based');
+            populateSelect(modelBSelect, builtins, [], prevB || 'rule_based');
+        }
+    }
+
+    function pickDefault(models, preferCategory) {
+        const preferred = models.find(m => m.category === preferCategory);
+        if (preferred) return preferred.id;
+        return models.length ? models[0].id : 'rule_based';
+    }
+
+    function populateSelect(selectEl, builtins, models, selectedId) {
+        selectEl.replaceChildren();
+        const byCategory = groupByCategory(models);
+        const sections = [
+            { label: 'Built-in', items: builtins },
+            { label: 'Demo', items: byCategory.demo || [] },
+            { label: 'Trained', items: byCategory.trained || [] },
+            { label: 'Submissions', items: byCategory.submission || [] },
+        ];
+        for (const { label, items } of sections) {
+            if (!items.length) continue;
+            const group = document.createElement('optgroup');
+            group.label = label;
+            for (const m of items) {
+                const opt = document.createElement('option');
+                opt.value = m.id;
+                opt.textContent = m.label;
+                group.appendChild(opt);
+            }
+            selectEl.appendChild(group);
+        }
+        if (selectedId) {
+            const target = Array.from(selectEl.options).find(o => o.value === selectedId);
+            if (target) selectEl.value = selectedId;
+        }
+    }
+
+    function groupByCategory(models) {
+        const out = {};
+        for (const m of models) {
+            (out[m.category] = out[m.category] || []).push(m);
+        }
+        return out;
+    }
+
+    loadModels();
+    if (btnRefreshModels) {
+        btnRefreshModels.addEventListener('click', loadModels);
+    }
 
     // --- Mode switching ---
     btnWatch.addEventListener('click', () => {

@@ -12,7 +12,8 @@ from fastapi.staticfiles import StaticFiles
 
 from futsal_env.server.match_runner import MatchRunner
 
-FRONTEND_DIR = Path(__file__).parent.parent.parent / "frontend"
+PROJECT_ROOT = Path(__file__).parent.parent.parent
+FRONTEND_DIR = PROJECT_ROOT / "frontend"
 
 app = FastAPI(title="Futsal RL Viewer")
 
@@ -38,6 +39,64 @@ async def index():
     if index_path.exists():
         return HTMLResponse(index_path.read_text())
     return HTMLResponse("<h1>Futsal RL Viewer</h1><p>Frontend not found.</p>")
+
+
+@app.get("/api/models")
+async def list_models():
+    """Enumerate policies available for team selection.
+
+    Scans demo_models/, runs/*/, and submissions/ for .zip models so the UI
+    can offer any trained agent as Team A or Team B.
+    """
+    builtins = [
+        {"id": "rule_based", "label": "Rule-based", "category": "builtin"},
+        {"id": "random", "label": "Random", "category": "builtin"},
+    ]
+
+    models: list[dict] = []
+
+    def rel(path: Path) -> str:
+        try:
+            return str(path.relative_to(PROJECT_ROOT))
+        except ValueError:
+            return str(path)
+
+    demo_dir = PROJECT_ROOT / "demo_models"
+    if demo_dir.is_dir():
+        for p in sorted(demo_dir.glob("*.zip")):
+            models.append({
+                "id": rel(p),
+                "label": f"Demo · {p.stem}",
+                "category": "demo",
+            })
+
+    runs_dir = PROJECT_ROOT / "runs"
+    if runs_dir.is_dir():
+        for run_dir in sorted(p for p in runs_dir.iterdir() if p.is_dir()):
+            final = run_dir / "model.zip"
+            if final.is_file():
+                models.append({
+                    "id": rel(final),
+                    "label": f"{run_dir.name} · final",
+                    "category": "trained",
+                })
+            for stage in sorted(run_dir.glob("stage_*.zip")):
+                models.append({
+                    "id": rel(stage),
+                    "label": f"{run_dir.name} · {stage.stem}",
+                    "category": "trained",
+                })
+
+    subm_dir = PROJECT_ROOT / "submissions"
+    if subm_dir.is_dir():
+        for p in sorted(subm_dir.glob("*.zip")):
+            models.append({
+                "id": rel(p),
+                "label": f"Submission · {p.stem}",
+                "category": "submission",
+            })
+
+    return {"builtins": builtins, "models": models}
 
 
 @app.websocket("/ws/watch")
